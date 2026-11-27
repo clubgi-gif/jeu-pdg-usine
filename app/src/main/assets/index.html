@@ -241,11 +241,99 @@ h1,h2,h3{font-family:var(--display); margin:0; line-height:1.2; text-wrap:balanc
 /* staff */
 .staff{position:fixed; z-index:60; top:calc(70px + env(safe-area-inset-top,0px)); inset-inline-start:max(16px,env(safe-area-inset-left,0px)); padding:18px; display:flex; flex-direction:column; gap:10px}
 
-@media (max-width:820px){
+@media (max-width:820px) and (orientation:portrait){
   .two-col,.m5grid{grid-template-columns:1fr}
+}
+@media (max-width:820px){
   .logo span{display:none}
   .step{width:30px; height:30px} .step svg{width:18px; height:18px} .dash{width:5px}
   .toys{grid-template-columns:repeat(4,1fr)}
+}
+/* ---------- phones held sideways: everything on one screen, no scrolling ---------- */
+@media (orientation:landscape) and (max-height:560px){
+  body{font-size:15px}
+  .topbar{padding-block:4px}
+  .logo img{height:32px}
+  .chip,.score-chip{height:36px; min-width:40px}
+  .score-chip{font-size:1.05rem}
+  .step{width:28px; height:28px} .step svg{width:16px; height:16px} .dash{width:6px}
+  .screen{padding-block:14px 6px; gap:8px}
+  .mhead{gap:10px}
+  .mhead h2{font-size:1.15rem}
+  .screen:not(#s-start):not(#s-hub):not(#s-ceo){padding-block:12px 4px}
+  .btn.small{font-size:.95rem; padding:.25em .8em .2em}
+  .hud .pill{font-size:1rem; padding:0 10px; border-width:2px}
+  .hearts svg{width:18px; height:18px}
+  .screen > .lead{display:none}
+  .feedback{min-height:0; font-size:.95rem}
+  .panel{border-width:2px; box-shadow:0 4px 0 var(--ink); border-radius:16px}
+  /* start */
+  .hero{padding:10px 20px; gap:4px; max-width:520px}
+  #s-start{padding-block:10px 6px}
+  .hero h1{font-size:1.7rem}
+  .hero .lead{display:none}
+  .club-logo{width:120px}
+  .name-field input{font-size:1.1rem; padding:.25em .6em}
+  #start-board{display:none}
+  /* hub */
+  .cards{grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px 8px}
+  .mcard{padding:16px 8px 10px; gap:6px}
+  .mcard p{display:none}
+  .mcard h3{font-size:1rem}
+  .mcard .ico{width:44px; height:44px; border-radius:12px}
+  .mcard .ico svg{width:30px; height:30px}
+  .mcard .num{font-size:.8rem; top:-12px}
+  .stars svg{width:16px; height:16px}
+  /* grid + side panel always side by side */
+  .two-col,.m5grid{grid-template-columns:auto minmax(220px,1fr); gap:12px; align-items:stretch}
+  #pz-board,#rb-grid{width:calc(100vh - 110px); width:calc(100dvh - 110px); max-width:52vw}
+  .cell{font-size:clamp(.9rem,5vh,1.5rem)}
+  .side{padding:6px 8px; gap:5px; display:grid; grid-template-columns:repeat(auto-fill,minmax(64px,1fr)); align-content:start; overflow-y:auto; max-height:100%}
+  .side > *:not(.stat){grid-column:1 / -1}
+  .stat{font-size:.72rem; padding:2px 4px; border:0; border-radius:8px; background:var(--paper); flex-direction:column; align-items:center; gap:0; line-height:1.2}
+  .stat b{font-size:1rem}
+  .pz-preview{width:auto; max-width:100%; max-height:24vh; justify-self:center}
+  .cmds{min-height:34px; font-size:1.1rem; padding:3px 6px}
+  .dirs{gap:5px; grid-template-columns:repeat(4,1fr); grid-template-areas:"l u d r"}
+  .dirs .btn{font-size:.8rem; box-shadow:0 3px 0 var(--line); flex-direction:row; justify-content:center; gap:4px; padding:.3em .1em}
+  .dirs .btn b{font-size:1.15rem}
+  .side .row{gap:6px}
+  .map{min-height:0; padding:4px}
+  /* production line: one row of smaller cards */
+  .line{gap:6px; padding-block:14px 4px}
+  .lcard{width:88px; min-height:104px; font-size:.85rem; border-width:3px; box-shadow:0 3px 0 var(--ink)}
+  .lcard .big{font-size:1.9rem}
+  .lcard .slotn{width:22px; height:22px; font-size:.8rem; top:-11px}
+  .arrow{display:none}
+  .center{gap:6px}
+  /* quality */
+  .toys{grid-template-columns:repeat(6,1fr); width:min(100%, calc((100vh - 150px) * 3)); width:min(100%, calc((100dvh - 150px) * 3)); gap:6px}
+  .toy{border-width:2px; border-radius:12px; box-shadow:0 3px 0 var(--ink)}
+  #q-ref{display:none}
+  .stage{--bw:clamp(36px,12vh,70px); --bw:clamp(36px,12dvh,70px)}
+  .machine,.client{font-size:.75rem}
+  .machine svg,.client svg{width:28px; height:28px}
+  .float{font-size:1rem}
+  /* pop-ups */
+  .overlay{padding:10px}
+  .overlay .panel{padding:14px 20px; gap:8px}
+  .overlay .lead{font-size:1rem; line-height:1.45}
+  .overlay h2{font-size:1.5rem}
+  #modal h2{font-size:1.6rem}
+  .stars.big svg{width:38px; height:38px}
+  .won{font-size:1.6rem}
+  .learn{padding:8px 12px; font-size:.9rem}
+  .overlay .ref figure{width:56px} .overlay .ref figure svg{width:22px; height:44px} .overlay .ref figcaption{font-size:.7rem}
+  /* certificate */
+  .ceo-board{display:none}
+  .cert{padding:10px 18px; gap:4px}
+  .cert .crown{width:70px}
+  .skills,#cert-date,.cert .lead{display:none}
+  .cert .who{font-size:2rem}
+  .cert .role{font-size:1.15rem}
+  .final b{font-size:1.8rem}
+  .skill{font-size:.8rem; padding:4px}
+  .skill .stars svg{width:14px; height:14px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms!important; transition-duration:.01ms!important}
@@ -720,7 +808,7 @@ const M1 = {
     let cyc = 0; const seen = new Array(n*n).fill(false);
     for (let i=0;i<n*n;i++){ if (seen[i]) continue; cyc++; let j = i; while (!seen[j]){ seen[j] = true; j = o[j]; } }
     this.min = n*n - cyc;
-    $('pz-board').style.gridTemplateColumns = `repeat(${n},1fr)`;
+    $('pz-board').style.gridTemplateColumns = `repeat(${n},minmax(0,1fr))`;
     this.render(); this.fb(t('pzTap'), ''); this.tickUI();
   },
   render(){
@@ -871,7 +959,7 @@ const M3 = {
     const g = MAPS[this.lvl]; this.g = g; this.size = g.length;
     [this.sy, this.sx] = findCh(g,'R'); this.ry = this.sy; this.rx = this.sx;
     this.best = bfs(g); this.cmds = []; this.busy = false; this.trail = []; this.levelFails = 0; this.clock.reset();
-    $('rb-grid').style.gridTemplateColumns = `repeat(${this.size},1fr)`;
+    $('rb-grid').style.gridTemplateColumns = `repeat(${this.size},minmax(0,1fr))`;
     this.draw(); this.fb('', ''); this.tickUI();
   },
   draw(){
